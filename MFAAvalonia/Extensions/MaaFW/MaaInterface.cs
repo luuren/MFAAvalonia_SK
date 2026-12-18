@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using MFAAvalonia.Helper;
 using MFAAvalonia.Helper.Converters;
 using Newtonsoft.Json;
@@ -138,7 +138,13 @@ public partial class MaaInterface
 
         /// <summary>输入字段的默认值</summary>
         [JsonProperty("default")]
-        public string? Default { get => IsPassword ? null : field; set; }
+        public string? Default
+        {
+            get => IsPassword ? null : _default;
+            set => _default = value;
+        }
+
+        private string? _default;
 
         /// <summary>编辑控件类型：text、file、directory，与 pipeline_type 独立。</summary>
         [JsonProperty("input_type")]
@@ -2038,4 +2044,3 @@ public partial class MaaInterface
         return JsonConvert.SerializeObject(this, settings);
     }
 }
-

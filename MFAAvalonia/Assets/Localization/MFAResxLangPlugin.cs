@@ -1,4 +1,4 @@
-﻿using Lang.Avalonia;
+using Lang.Avalonia;
 using MFAAvalonia.Helper;
 using Newtonsoft.Json;
 using System;
@@ -21,15 +21,16 @@ public class MFAResxLangPlugin : ILangPlugin
     public Dictionary<string, LocalizationLanguage> Resources { get; } = new();
     public string Mark { get; set; } = "MFAAvalonia.Assets.Localization";
     private Dictionary<Type, ResourceManager>? _resourceManagers;
+    private CultureInfo? _culture;
     private CultureInfo? _defaultCulture;
     private readonly object _resourceLock = new();
 
     public CultureInfo Culture
     {
-        get => field ?? CultureInfo.InvariantCulture;
+        get => _culture ?? CultureInfo.InvariantCulture;
         set
         {
-            field = value;
+            _culture = value;
             Sync(value);
         }
     }
