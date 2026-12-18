@@ -1,4 +1,4 @@
-using Avalonia.Media;
+﻿using Avalonia.Media;
 using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using MFAAvalonia.Extensions;
@@ -158,13 +158,11 @@ public partial class LogItemViewModel : ViewModelBase, IDisposable
         set => SetProperty(ref _color, value);
     }
 
-    private IBrush _backgroundColor = Brushes.Transparent;
-
     public IBrush BackgroundColor
     {
-        get => _backgroundColor;
-        set => SetProperty(ref _backgroundColor, value);
-    }
+        get;
+        set => SetProperty(ref field, value);
+    } = Brushes.Transparent;
 
     private string _weight = "Regular";
 

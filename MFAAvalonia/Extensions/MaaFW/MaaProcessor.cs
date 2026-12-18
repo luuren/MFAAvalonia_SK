@@ -55,7 +55,6 @@ public class MaaProcessor
     public static string Resource => AppPaths.ResourceDirectory;
     public static string ResourceBase => Path.Combine(Resource, "base");
     public static ObservableCollection<MaaProcessor> Processors { get; } = new();
-    private static MaaInterface? _interface;
     // Android processes start with "/" as Environment.CurrentDirectory. Passing the
     // application data root explicitly prevents MaaToolkit from probing /config/maa_option.json,
     // which throws an uncaught native std::filesystem exception and aborts the process.
@@ -533,12 +532,12 @@ public class MaaProcessor
 
     public static MaaInterface? Interface
     {
-        get => _interface;
+        get => field;
         private set
         {
             // 释放旧 Preset 的事件订阅，防止 LanguageChanged 泄漏
-            _interface?.Preset?.ForEach(p => p.Dispose());
-            _interface = value;
+            field?.Preset?.ForEach(p => p.Dispose());
+            field = value;
 
             foreach (var customResource in value?.Resource ?? Enumerable.Empty<MaaInterface.MaaInterfaceResource>())
             {
